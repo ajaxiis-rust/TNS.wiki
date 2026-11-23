@@ -10,6 +10,10 @@
 - [concurrency](concurrency)
 - [api-surface](api-surface)
 
+## Руководства
+
+- [Словари разбора: ручное обновление](dictionary-update)
+
 ## Пакеты
 
 **cmd/**
