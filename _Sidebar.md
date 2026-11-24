@@ -1,5 +1,9 @@
 **[TNS65](Home)**
 
+## Описание
+
+- [Описание проекта](project-description)
+
 ## Обзорные страницы
 
 - [overview](overview)
@@ -21,6 +25,10 @@
 - [tns65](packages/_-home-ajaxii-PRJ-TNS65-engine-cmd-tns65)
 - [tns65 bake](packages/_-home-ajaxii-PRJ-TNS65-engine-cmd-tns65-bake)
 - [tns65 lemmaru](packages/_-home-ajaxii-PRJ-TNS65-engine-cmd-tns65-lemmaru)
+
+**e2e/**
+
+- [e2e](packages/_-home-ajaxii-PRJ-TNS65-engine-e2e)
 
 **Levant**
 
@@ -55,6 +63,7 @@
 - [providerroute](packages/_-home-ajaxii-PRJ-TNS65-engine-internal-providerroute)
 - [sediment](packages/_-home-ajaxii-PRJ-TNS65-engine-internal-sediment)
 - [selector](packages/_-home-ajaxii-PRJ-TNS65-engine-internal-selector)
+- [senses](packages/_-home-ajaxii-PRJ-TNS65-engine-internal-senses)
 - [structural](packages/_-home-ajaxii-PRJ-TNS65-engine-internal-structural)
 - [supervisor](packages/_-home-ajaxii-PRJ-TNS65-engine-internal-supervisor)
 - [swarm](packages/_-home-ajaxii-PRJ-TNS65-engine-internal-swarm)
