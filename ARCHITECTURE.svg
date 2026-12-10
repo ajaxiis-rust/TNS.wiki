@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3200 2520" width="3200" height="2520" font-family="Arial, Helvetica, sans-serif">
+<title>TNS65 — архитектура модулей engine/internal</title>
+<defs>
+<marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+<marker id="aP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7e22ce"/></marker>
+<marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="aS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="3200" height="2520" fill="#f1f5f9"/>
+<rect width="3200" height="110" fill="#0f172a"/>
+<text x="48" y="50" font-size="40" font-weight="700" fill="#fff">TNS65 — архитектура модулей (engine/internal)</text>
+<text x="48" y="84" font-size="20" fill="#cbd5e1">Стрелка = вызов / передача данных · подпись = тип, интерфейс или поля из кода · пунктир = логи и конфиг</text>
+<text x="3150" y="50" font-size="19" fill="#93c5fd" text-anchor="end">SVG: увеличение без потери качества</text>
+<text x="3150" y="82" font-size="18" fill="#cbd5e1" text-anchor="end">38 пакетов · ход · фон · LLM · данные</text>
+
+<text x="36" y="148" font-size="18" font-weight="700" fill="#64748b" letter-spacing="3">1 · ВХОД</text>
+<g filter="url(#sh)"><rect x="60" y="164" width="700" height="110" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4"/>
+<rect x="60" y="164" width="700" height="42" rx="16" fill="#2563eb" opacity="0.15"/>
+<text x="80" y="193" font-size="23" font-weight="700" fill="#0f172a">Браузер игрока</text>
+<text x="742" y="193" font-size="15" fill="#475569" text-anchor="end">HTTP + WS</text>
+<text x="80" y="236" font-size="17" font-weight="400" fill="#1e293b">index · atlas · mcp · settings · wizard</text>
+<text x="80" y="260" font-size="17" font-weight="400" fill="#1e293b">history — страницы web/</text>
+</g>
+<g filter="url(#sh)"><rect x="820" y="164" width="700" height="110" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4"/>
+<rect x="820" y="164" width="700" height="42" rx="16" fill="#2563eb" opacity="0.15"/>
+<text x="840" y="193" font-size="23" font-weight="700" fill="#0f172a">CLI и старт ядра</text>
+<text x="1502" y="193" font-size="15" fill="#475569" text-anchor="end">tns65 world|book|lang</text>
+<text x="840" y="236" font-size="17" font-weight="400" fill="#1e293b">cmd/tns65 · run(): замок → порт-гейт</text>
+<text x="840" y="260" font-size="17" font-weight="400" fill="#1e293b">→ веб-сервер → супервизор → Telegram</text>
+</g>
+<g filter="url(#sh)"><rect x="1580" y="164" width="700" height="110" rx="16" fill="#e2e8f0" stroke="#475569" stroke-width="2.4"/>
+<rect x="1580" y="164" width="700" height="42" rx="16" fill="#475569" opacity="0.15"/>
+<text x="1600" y="193" font-size="23" font-weight="700" fill="#0f172a">Каналы наружу</text>
+<text x="2262" y="193" font-size="15" fill="#475569" text-anchor="end">webapi/tunnel.go</text>
+<text x="1600" y="236" font-size="17" font-weight="400" fill="#1e293b">Telegram: getUpdates / sendMessage</text>
+<text x="1600" y="260" font-size="17" font-weight="400" fill="#1e293b">cloudflared: исходящий туннель :8720</text>
+</g>
+<g filter="url(#sh)"><rect x="2340" y="164" width="700" height="110" rx="16" fill="#e2e8f0" stroke="#475569" stroke-width="2.4"/>
+<rect x="2340" y="164" width="700" height="42" rx="16" fill="#475569" opacity="0.15"/>
+<text x="2360" y="193" font-size="23" font-weight="700" fill="#0f172a">Поставка на диске</text>
+<text x="3022" y="193" font-size="15" fill="#475569" text-anchor="end">enginepath.Root()</text>
+<text x="2360" y="236" font-size="17" font-weight="400" fill="#1e293b">engine/bin · packs/ru · base/*.db · web/</text>
+<text x="2360" y="260" font-size="17" font-weight="400" fill="#1e293b">config.yaml · providers.toml · settings.toml</text>
+</g>
+<text x="36" y="322" font-size="18" font-weight="700" fill="#64748b" letter-spacing="3">2 · API-СЛОЙ</text>
+<g filter="url(#sh)"><rect x="430" y="338" width="1900" height="150" rx="16" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.4"/>
+<rect x="430" y="338" width="1900" height="42" rx="16" fill="#1d4ed8" opacity="0.15"/>
+<text x="450" y="367" font-size="25" font-weight="700" fill="#0f172a">webapi — HTTP/WS-сервер и фасад приложения</text>
+<text x="2312" y="367" font-size="15" fill="#475569" text-anchor="end">127.0.0.1:8720</text>
+<text x="450" y="410" font-size="18" font-weight="700" fill="#1e293b">Service{ Hub, Log, Clock, Weaver, Lemmatizer, Embedder }   Deps{ Sched }</text>
+<text x="450" y="435" font-size="18" font-weight="400" fill="#1e293b">handlers: chat · atlas · book · mcp · settings · forge · providers · llama_install · monitor · library</text>
+<text x="450" y="460" font-size="18" font-weight="400" fill="#1e293b">tunnel.go · ws.go / wsframe.go · ~80 маршрутов /api/* (ROUTES.md, тест TestRouteTable)</text>
+</g>
+<g filter="url(#sh)"><rect x="2380" y="338" width="660" height="150" rx="16" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.4"/>
+<rect x="2380" y="338" width="660" height="42" rx="16" fill="#1d4ed8" opacity="0.15"/>
+<text x="2400" y="367" font-size="23" font-weight="700" fill="#0f172a">webapi отдаёт наружу</text>
+<text x="3022" y="367" font-size="15" fill="#475569" text-anchor="end">ROUTES.md</text>
+<text x="2400" y="410" font-size="17" font-weight="400" fill="#1e293b">POST /api/turn {world, text} → {turn_id}</text>
+<text x="2400" y="434" font-size="17" font-weight="400" fill="#1e293b">WS /ws: WSMessage{ Topic, EventType, Payload }</text>
+<text x="2400" y="458" font-size="17" font-weight="400" fill="#1e293b">GET /api/state · /api/book/* · /api/atlas/*</text>
+<text x="2400" y="482" font-size="17" font-weight="400" fill="#1e293b">PUT /api/settings/* · /api/providers/*</text>
+</g>
+<text x="36" y="536" font-size="18" font-weight="700" fill="#64748b" letter-spacing="3">3 · ИГРОВОЙ ПРОЦЕСС: ЖИВОЙ ХОД │ ФОНОВАЯ ОБРАБОТКА │ МИР И КНИГА │ LLM-СЕРВИСЫ</text>
+<g filter="url(#sh)"><rect x="60" y="580" width="700" height="560" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="60" y="580" width="700" height="42" rx="16" fill="#d97706" opacity="0.15"/>
+<text x="80" y="609" font-size="23" font-weight="700" fill="#0f172a">turn — обработка одного хода</text>
+<text x="742" y="609" font-size="15" fill="#475569" text-anchor="end">Stage.Run(ctx,*TurnState)</text>
+<text x="80" y="652" font-size="17" font-weight="700" fill="#1e293b">Pipeline{ DB, LitDB, BankWriter, DriftDB *db.Handle,</text>
+<text x="80" y="676" font-size="17" font-weight="400" fill="#1e293b">Weaver ProseSlot, Lemmatizer, Embedder, Clock }</text>
+<text x="80" y="700" font-size="17" font-weight="400" fill="#1e293b">Run(ctx, TurnInput) → TurnOutput</text>
+<text x="80" y="732" font-size="17" font-weight="400" fill="#1e293b">TurnInput{ SessionID, PlayerText, At }</text>
+<text x="80" y="756" font-size="17" font-weight="400" fill="#1e293b">TurnOutput{ ReplyText, Path, Degraded, LatencyMS }</text>
+<text x="80" y="788" font-size="17" font-weight="400" fill="#1e293b">22 стадии:</text>
+<text x="80" y="812" font-size="17" font-weight="400" fill="#1e293b">return → cut → troupe → secret → tools → prepath</text>
+<text x="80" y="836" font-size="17" font-weight="400" fill="#1e293b">→ scene → composition → confirm → select</text>
+<text x="80" y="860" font-size="17" font-weight="400" fill="#1e293b">→ feedback → execute → timejump → safety → digest</text>
+<text x="80" y="884" font-size="17" font-weight="400" fill="#1e293b">→ position → death → finale → commit</text>
+<text x="80" y="908" font-size="17" font-weight="400" fill="#1e293b">→ bodyStats → psychotypeDrift → audit</text>
+<text x="80" y="940" font-size="17" font-weight="400" fill="#1e293b">confirm: dict ≥ 0.6 или cos ≥ 0.75</text>
+<text x="80" y="964" font-size="17" font-weight="400" fill="#1e293b">execute: OnChunk-стрим LLM или запись банка</text>
+</g>
+<g filter="url(#sh)"><rect x="60" y="1200" width="700" height="230" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="60" y="1200" width="700" height="42" rx="16" fill="#16a34a" opacity="0.15"/>
+<text x="80" y="1229" font-size="23" font-weight="700" fill="#0f172a">bank — банк заготовок (без LLM)</text>
+<text x="742" y="1229" font-size="15" fill="#475569" text-anchor="end">bank.Bank</text>
+<text x="80" y="1272" font-size="17" font-weight="700" fill="#1e293b">Bank.New(reader, clock, slot, binder Binder)</text>
+<text x="80" y="1296" font-size="17" font-weight="400" fill="#1e293b">выбор по ScenePattern{ Participants, Location, SceneType }</text>
+<text x="80" y="1320" font-size="17" font-weight="400" fill="#1e293b">→ Record{ ID, Kind, Text, Tags }</text>
+<text x="80" y="1344" font-size="17" font-weight="400" fill="#1e293b">Kind: routine | drama | fallback</text>
+<text x="80" y="1368" font-size="17" font-weight="400" fill="#1e293b">Binder.Bind(text): подстановка фактов мира</text>
+<text x="80" y="1392" font-size="17" font-weight="400" fill="#1e293b">бюджет 100 мс · кэш узоров · окно повторов</text>
+</g>
+<g filter="url(#sh)"><rect x="60" y="1470" width="700" height="170" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="60" y="1470" width="700" height="42" rx="16" fill="#16a34a" opacity="0.15"/>
+<text x="80" y="1499" font-size="23" font-weight="700" fill="#0f172a">selector — выбор способа ответа</text>
+<text x="742" y="1499" font-size="15" fill="#475569" text-anchor="end">selector.Saw</text>
+<text x="80" y="1542" font-size="17" font-weight="700" fill="#1e293b">Saw.Step(): рост s, на пике s := s·fall</text>
+<text x="80" y="1566" font-size="17" font-weight="400" fill="#1e293b">Recommendation{ Path, Reason } → стадия select</text>
+<text x="80" y="1590" font-size="17" font-weight="400" fill="#1e293b">s &lt; flat → совет: банк; s ≥ peak → генерация</text>
+<text x="80" y="1614" font-size="17" font-weight="400" fill="#1e293b">sceneboundary: датчик границы сцены</text>
+</g>
+<g filter="url(#sh)"><rect x="820" y="580" width="700" height="560" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="820" y="580" width="700" height="42" rx="16" fill="#16a34a" opacity="0.15"/>
+<text x="840" y="609" font-size="23" font-weight="700" fill="#0f172a">workshop — фон в простое</text>
+<text x="1502" y="609" font-size="15" fill="#475569" text-anchor="end">Enqueue(...)</text>
+<text x="840" y="652" font-size="17" font-weight="700" fill="#1e293b">Scheduler{ db, timer, slot, runners map[Kind]OrderRunner }</text>
+<text x="840" y="676" font-size="17" font-weight="400" fill="#1e293b">Order{ ID, Kind, NotBefore, Resumable, Payload, Checkpoint }</text>
+<text x="840" y="708" font-size="17" font-weight="400" fill="#1e293b">Kind: sediment · forge-card · forge-book</text>
+<text x="840" y="732" font-size="17" font-weight="400" fill="#1e293b">horoscope · pythia · epoch · style · editor · complement</text>
+<text x="840" y="756" font-size="17" font-weight="400" fill="#1e293b">пороги простоя: 10 мин / 1 ч / 3 ч</text>
+<text x="840" y="788" font-size="17" font-weight="400" fill="#1e293b">ForgeMaterial{ Origin, Text, Facts[], Bindings[] }</text>
+<text x="840" y="812" font-size="17" font-weight="400" fill="#1e293b">Delexify → FactCheck → ForgeBankRecord / RemeltScene</text>
+<text x="840" y="844" font-size="17" font-weight="400" fill="#1e293b">PythiaOutput{ Mood, Interests, Habits, Avoid }</text>
+<text x="840" y="868" font-size="17" font-weight="400" fill="#1e293b">HoroscopeOutput{ Branches[], Forecast }</text>
+</g>
+<g filter="url(#sh)"><rect x="820" y="1200" width="700" height="230" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="820" y="1200" width="700" height="42" rx="16" fill="#16a34a" opacity="0.15"/>
+<text x="840" y="1229" font-size="23" font-weight="700" fill="#0f172a">sediment — сохранение сцен</text>
+<text x="1502" y="1229" font-size="15" fill="#475569" text-anchor="end">sediment.Write</text>
+<text x="840" y="1272" font-size="17" font-weight="700" fill="#1e293b">Pipeline{ Prefilter, Embedder, Slot, Censor, Dedup }</text>
+<text x="840" y="1296" font-size="17" font-weight="400" fill="#1e293b">prefilter → полнота → Clean → автокритик LLM</text>
+<text x="840" y="1320" font-size="17" font-weight="400" fill="#1e293b">→ дедуп cos ≥ 0.85 → цензор → запись</text>
+<text x="840" y="1344" font-size="17" font-weight="400" fill="#1e293b">SedimentRecord{ SourceSceneID, CleanedText, Verdict,</text>
+<text x="840" y="1368" font-size="17" font-weight="400" fill="#1e293b">TrustLevel=1, Slots[] } → WrittenScene{ ID, VectorID }</text>
+<text x="840" y="1392" font-size="17" font-weight="400" fill="#1e293b">trust=2 — только переработка в workshop</text>
+</g>
+<g filter="url(#sh)"><rect x="820" y="1470" width="700" height="170" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="820" y="1470" width="700" height="42" rx="16" fill="#16a34a" opacity="0.15"/>
+<text x="840" y="1499" font-size="23" font-weight="700" fill="#0f172a">swarm — задачи процессами</text>
+<text x="1502" y="1499" font-size="15" fill="#475569" text-anchor="end">swarm.Launch</text>
+<text x="840" y="1542" font-size="17" font-weight="700" fill="#1e293b">Spec{ Name, Cmd, Args[] } · Launch / LaunchContext</text>
+<text x="840" y="1566" font-size="17" font-weight="400" fill="#1e293b">tns65 swarm-task &lt;role&gt; &lt;payloadJSON&gt;</text>
+<text x="840" y="1590" font-size="17" font-weight="400" fill="#1e293b">forge-card · deepread: процесс на прогон, затем умирает</text>
+</g>
+<g filter="url(#sh)"><rect x="1580" y="580" width="700" height="260" rx="16" fill="#fae8ff" stroke="#9333ea" stroke-width="2.4"/>
+<rect x="1580" y="580" width="700" height="42" rx="16" fill="#9333ea" opacity="0.15"/>
+<text x="1600" y="609" font-size="23" font-weight="700" fill="#0f172a">birth — создание мира</text>
+<text x="2262" y="609" font-size="15" fill="#475569" text-anchor="end">world birth</text>
+<text x="1600" y="652" font-size="17" font-weight="700" fill="#1e293b">Ancketa: 15 ключей анкеты игрока</text>
+<text x="1600" y="676" font-size="17" font-weight="400" fill="#1e293b">ParseAnalysis / StoreAnalysis / ReadProfile</text>
+<text x="1600" y="700" font-size="17" font-weight="400" fill="#1e293b">психотип, geo_seed, слои NPC, якоря</text>
+<text x="1600" y="724" font-size="17" font-weight="400" fill="#1e293b">→ world-БД: characters, places, world_meta</text>
+</g>
+<g filter="url(#sh)"><rect x="1580" y="870" width="700" height="260" rx="16" fill="#fae8ff" stroke="#9333ea" stroke-width="2.4"/>
+<rect x="1580" y="870" width="700" height="42" rx="16" fill="#9333ea" opacity="0.15"/>
+<text x="1600" y="899" font-size="23" font-weight="700" fill="#0f172a">book — книга игрока в мире</text>
+<text x="2262" y="899" font-size="15" fill="#475569" text-anchor="end">OpenChapter</text>
+<text x="1600" y="942" font-size="17" font-weight="700" fill="#1e293b">Chapter{ ID, Day, Title, Status, Kind, SessionID }</text>
+<text x="1600" y="966" font-size="17" font-weight="400" fill="#1e293b">Claim{ Text, VectorID, Status } · дайджест 5–6 предл.</text>
+<text x="1600" y="990" font-size="17" font-weight="400" fill="#1e293b">Wakeup{ Text, Status }: текст открытия главы</text>
+<text x="1600" y="1014" font-size="17" font-weight="400" fill="#1e293b">Publish / ExportBook · Window{ Tabs, Toc, Chapter }</text>
+</g>
+<g filter="url(#sh)"><rect x="1580" y="1200" width="700" height="230" rx="16" fill="#fae8ff" stroke="#9333ea" stroke-width="2.4"/>
+<rect x="1580" y="1200" width="700" height="42" rx="16" fill="#9333ea" opacity="0.15"/>
+<text x="1600" y="1229" font-size="23" font-weight="700" fill="#0f172a">deepread — разбор книг</text>
+<text x="2262" y="1229" font-size="15" fill="#475569" text-anchor="end">ResolveDisputes</text>
+<text x="1600" y="1272" font-size="17" font-weight="700" fill="#1e293b">MapInput{ BookID, Mode, Slot, Now } → BookMap</text>
+<text x="1600" y="1296" font-size="17" font-weight="400" fill="#1e293b">леммы → salience → персонажи → сцены → стиль</text>
+<text x="1600" y="1320" font-size="17" font-weight="400" fill="#1e293b">→ staging → DisputeQuestion[] в слот LLM</text>
+<text x="1600" y="1344" font-size="17" font-weight="400" fill="#1e293b">ChunkTags · golden-гейты точности</text>
+</g>
+<g filter="url(#sh)"><rect x="1580" y="1470" width="700" height="170" rx="16" fill="#fae8ff" stroke="#9333ea" stroke-width="2.4"/>
+<rect x="1580" y="1470" width="700" height="42" rx="16" fill="#9333ea" opacity="0.15"/>
+<text x="1600" y="1499" font-size="23" font-weight="700" fill="#0f172a">paganel · cast · geo</text>
+<text x="2262" y="1499" font-size="15" fill="#475569" text-anchor="end">scout · corridors</text>
+<text x="1600" y="1542" font-size="17" font-weight="700" fill="#1e293b">paganel: AtlasView{ Places, Paths, Rings, Hero }</text>
+<text x="1600" y="1566" font-size="17" font-weight="400" fill="#1e293b">кольца queued→running→done · коридоры · scout</text>
+<text x="1600" y="1590" font-size="17" font-weight="400" fill="#1e293b">cast: FB2/TXT → CastEntry, BuildReport · geo: Days</text>
+</g>
+<g filter="url(#sh)"><rect x="2340" y="580" width="700" height="360" rx="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="2340" y="580" width="700" height="42" rx="16" fill="#dc2626" opacity="0.15"/>
+<text x="2360" y="609" font-size="23" font-weight="700" fill="#0f172a">models — клиенты LLM</text>
+<text x="3022" y="609" font-size="15" fill="#475569" text-anchor="end">Embedder · 1024</text>
+<text x="2360" y="652" font-size="17" font-weight="700" fill="#1e293b">Weaver.StreamParams(ctx, prompt, GenerateParams)</text>
+<text x="2360" y="676" font-size="17" font-weight="400" fill="#1e293b">Client.Embed(ctx, text) → []float32[1024] (L2)</text>
+<text x="2360" y="700" font-size="17" font-weight="400" fill="#1e293b">OpenAIClient / ProviderClient{ endpoint, model, key }</text>
+<text x="2360" y="724" font-size="17" font-weight="400" fill="#1e293b">GenerateParams{ Temperature, MaxTokens, TopP, TopK, Reasoning }</text>
+<text x="2360" y="748" font-size="17" font-weight="400" fill="#1e293b">DownloadFile(DownloadSpec) → { Path, SHA256, Size }</text>
+<text x="2360" y="772" font-size="17" font-weight="400" fill="#1e293b">журнал: CallRecord{ Role, Provider, Tokens, Cost }</text>
+</g>
+<g filter="url(#sh)"><rect x="2340" y="970" width="700" height="230" rx="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="2340" y="970" width="700" height="42" rx="16" fill="#dc2626" opacity="0.15"/>
+<text x="2360" y="999" font-size="23" font-weight="700" fill="#0f172a">providerroute — маршруты</text>
+<text x="3022" y="999" font-size="15" fill="#475569" text-anchor="end">ChatWeaver(...)</text>
+<text x="2360" y="1042" font-size="17" font-weight="700" fill="#1e293b">Router{ routes map[Task]Route, keys, factory, calls }</text>
+<text x="2360" y="1066" font-size="17" font-weight="400" fill="#1e293b">Task: chat · sources · editor · scout_*</text>
+<text x="2360" y="1090" font-size="17" font-weight="400" fill="#1e293b">RouteFor(task): цепочка, local — последний</text>
+<text x="2360" y="1114" font-size="17" font-weight="400" fill="#1e293b">RoutedProseSlot реализует turn.ProseSlot</text>
+</g>
+<g filter="url(#sh)"><rect x="2340" y="1200" width="700" height="230" rx="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="2340" y="1200" width="700" height="42" rx="16" fill="#dc2626" opacity="0.15"/>
+<text x="2360" y="1229" font-size="23" font-weight="700" fill="#0f172a">lemmarpc · langpack — морфология</text>
+<text x="3022" y="1229" font-size="15" fill="#475569" text-anchor="end">Lemmatizer</text>
+<text x="2360" y="1272" font-size="17" font-weight="700" fill="#1e293b">Client.Lemmatize(text) → []Token{ Form, Lemma }</text>
+<text x="2360" y="1296" font-size="17" font-weight="400" fill="#1e293b">stdio-json к процессу tns65-lemmaru · gomorphy</text>
+<text x="2360" y="1320" font-size="17" font-weight="400" fill="#1e293b">langpack.Pack{ Manifest sha256 } · pin / rollback</text>
+<text x="2360" y="1344" font-size="17" font-weight="400" fill="#1e293b">версии языкового пакета, каталог packs/ru</text>
+</g>
+<g filter="url(#sh)"><rect x="2340" y="1470" width="700" height="170" rx="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="2340" y="1470" width="700" height="42" rx="16" fill="#dc2626" opacity="0.15"/>
+<text x="2360" y="1499" font-size="23" font-weight="700" fill="#0f172a">censor · senses · structural</text>
+<text x="3022" y="1499" font-size="15" fill="#475569" text-anchor="end">prompts.Render</text>
+<text x="2360" y="1542" font-size="17" font-weight="700" fill="#1e293b">censor.Check(text) → (ok, hits[]) по стоп-листам</text>
+<text x="2360" y="1566" font-size="17" font-weight="400" fill="#1e293b">senses.Resolve: омонимы, окно ±12 токенов</text>
+<text x="2360" y="1590" font-size="17" font-weight="400" fill="#1e293b">structural.Composition{ FamilyPrimary, Technique }</text>
+</g>
+<polyline points="410,274 410,338" fill="none" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#aB)"/>
+<rect x="361.85" y="291.5" width="96.3" height="29" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-opacity="0.4"/>
+<text x="410" y="311.5" font-size="15" font-weight="600" fill="#1d4ed8" text-anchor="middle">HTTP / WS</text>
+<polyline points="1170,274 1170,338" fill="none" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#aB)"/>
+<rect x="1139.25" y="291.5" width="61.5" height="29" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-opacity="0.4"/>
+<text x="1170" y="311.5" font-size="15" font-weight="600" fill="#1d4ed8" text-anchor="middle">run()</text>
+<polyline points="1930,274 1930,306 2380,306 2380,338" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#aS)"/>
+<rect x="2020.14" y="292.0" width="269.71999999999997" height="28" rx="8" fill="#ffffff" stroke="#475569" stroke-opacity="0.4"/>
+<text x="2155" y="312.0" font-size="14" font-weight="600" fill="#475569" text-anchor="middle">TunnelConfig{Edge,Local,Tokens}</text>
+<polyline points="2690,274 2690,338" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#aS)"/>
+<rect x="2595.74" y="292.0" width="188.51999999999998" height="28" rx="8" fill="#ffffff" stroke="#475569" stroke-opacity="0.4"/>
+<text x="2690" y="312.0" font-size="14" font-weight="600" fill="#475569" text-anchor="middle">web/ · packs/ · base/</text>
+<polyline points="700,488 700,580" fill="none" stroke="#b45309" stroke-width="2.6" marker-end="url(#aO)"/>
+<rect x="544.84" y="520.0" width="310.32" height="28" rx="8" fill="#ffffff" stroke="#b45309" stroke-opacity="0.4"/>
+<text x="700" y="540.0" font-size="14" font-weight="600" fill="#b45309" text-anchor="middle">TurnInput{SessionID, PlayerText, At}</text>
+<polyline points="1100,488 1100,580" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#aG)"/>
+<rect x="985.44" y="520.0" width="229.11999999999998" height="28" rx="8" fill="#ffffff" stroke="#15803d" stroke-opacity="0.4"/>
+<text x="1100" y="540.0" font-size="14" font-weight="600" fill="#15803d" text-anchor="middle">Enqueue(Order) + Scheduler</text>
+<polyline points="1850,488 1850,580" fill="none" stroke="#7e22ce" stroke-width="2.6" marker-end="url(#aP)"/>
+<rect x="1711.08" y="520.0" width="277.84" height="28" rx="8" fill="#ffffff" stroke="#7e22ce" stroke-opacity="0.4"/>
+<text x="1850" y="540.0" font-size="14" font-weight="600" fill="#7e22ce" text-anchor="middle">Ancketa · BookWindow · AtlasView</text>
+<polyline points="2600,488 2600,580" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#aR)"/>
+<rect x="2452.96" y="520.0" width="294.08" height="28" rx="8" fill="#ffffff" stroke="#dc2626" stroke-opacity="0.4"/>
+<text x="2600" y="540.0" font-size="14" font-weight="600" fill="#dc2626" text-anchor="middle">Deps{Weaver, Embedder, Lemmatizer}</text>
+<polyline points="120,900 120,520 430,520 430,488" fill="none" stroke="#b45309" stroke-width="2.6" marker-end="url(#aO)"/>
+<rect x="156.38" y="506.0" width="237.23999999999998" height="28" rx="8" fill="#ffffff" stroke="#b45309" stroke-opacity="0.4"/>
+<text x="275" y="526.0" font-size="14" font-weight="600" fill="#b45309" text-anchor="middle">TurnOutput{ReplyText, Path}</text>
+<polyline points="760,640 790,640 790,548 1990,548 1990,560" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#aR)"/>
+<rect x="1242.96" y="534.0" width="294.08" height="28" rx="8" fill="#ffffff" stroke="#dc2626" stroke-opacity="0.4"/>
+<text x="1390" y="554.0" font-size="14" font-weight="600" fill="#dc2626" text-anchor="middle">Stream(ctx,prompt) → &lt;-chan string</text>
+<polyline points="760,720 800,720 800,556 2050,556 2050,580" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#aR)"/>
+<rect x="1277.02" y="542.0" width="285.96" height="28" rx="8" fill="#ffffff" stroke="#dc2626" stroke-opacity="0.4"/>
+<text x="1420" y="562.0" font-size="14" font-weight="600" fill="#dc2626" text-anchor="middle">Embed(ctx,text) → []float32[1024]</text>
+<polyline points="760,1080 790,1080 790,1170 2300,1170 2300,1200" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#aR)"/>
+<rect x="1389.5" y="1156.0" width="221.0" height="28" rx="8" fill="#ffffff" stroke="#dc2626" stroke-opacity="0.4"/>
+<text x="1500" y="1176.0" font-size="14" font-weight="600" fill="#dc2626" text-anchor="middle">Lemmatize(text) → []Token</text>
+<polyline points="280,1140 280,1200" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#aG)"/>
+<rect x="233.3" y="1162.5" width="93.39999999999999" height="27" rx="8" fill="#ffffff" stroke="#15803d" stroke-opacity="0.4"/>
+<text x="280" y="1182.5" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle">Pick(tags)</text>
+<polyline points="520,1200 520,1140" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#aG)"/>
+<rect x="435.6" y="1162.5" width="168.79999999999998" height="27" rx="8" fill="#ffffff" stroke="#15803d" stroke-opacity="0.4"/>
+<text x="520" y="1182.5" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle">Record{ID,Kind,Text}</text>
+<polyline points="150,1470 150,1450 95,1450 95,1140" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#aG)"/>
+<rect x="88.22" y="1430.5" width="123.55999999999999" height="27" rx="8" fill="#ffffff" stroke="#15803d" stroke-opacity="0.4"/>
+<text x="150" y="1450.5" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle">Recommendation</text>
+<polyline points="760,980 820,980" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#aG)"/>
+<text x="790" y="965" font-size="12" font-weight="600" fill="#15803d" text-anchor="middle">SedimentOrder</text>
+<polyline points="1060,1140 1060,1200" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#aG)"/>
+<rect x="1013.3" y="1162.5" width="93.39999999999999" height="27" rx="8" fill="#ffffff" stroke="#15803d" stroke-opacity="0.4"/>
+<text x="1060" y="1182.5" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle">Run(Order)</text>
+<polyline points="1300,1200 1300,1140" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#aG)"/>
+<rect x="1204.29" y="1162.5" width="191.42" height="27" rx="8" fill="#ffffff" stroke="#15803d" stroke-opacity="0.4"/>
+<text x="1300" y="1182.5" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle">SedimentRecord{Verdict}</text>
+<polyline points="1060,1430 1060,1470" fill="none" stroke="#15803d" stroke-width="2.6" marker-end="url(#aG)"/>
+<rect x="979.37" y="1432.5" width="161.26" height="27" rx="8" fill="#ffffff" stroke="#15803d" stroke-opacity="0.4"/>
+<text x="1060" y="1452.5" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle">Spec{Name,Cmd,Args}</text>
+<polyline points="1580,1000 1520,1000" fill="none" stroke="#7e22ce" stroke-width="2.6" marker-end="url(#aP)"/>
+<text x="1550" y="985" font-size="12" font-weight="600" fill="#7e22ce" text-anchor="middle">Chapter·BookMap</text>
+<polyline points="2280,1310 2280,970" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#aR)"/>
+<rect x="2142.82" y="1126.5" width="274.35999999999996" height="27" rx="8" fill="#ffffff" stroke="#dc2626" stroke-opacity="0.4"/>
+<text x="2280" y="1146.5" font-size="13" font-weight="600" fill="#dc2626" text-anchor="middle">Generate(ctx,role,prompt) → string</text>
+<polyline points="2280,1470 2280,1200" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#aR)"/>
+<rect x="2165.44" y="1321.5" width="229.11999999999998" height="27" rx="8" fill="#ffffff" stroke="#dc2626" stroke-opacity="0.4"/>
+<text x="2280" y="1341.5" font-size="13" font-weight="600" fill="#dc2626" text-anchor="middle">ScoutSlot.Stream(ctx,prompt)</text>
+<polyline points="2690,970 2690,940" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#aR)"/>
+<rect x="2564.13" y="942.5" width="251.73999999999998" height="27" rx="8" fill="#ffffff" stroke="#dc2626" stroke-opacity="0.4"/>
+<text x="2690" y="962.5" font-size="13" font-weight="600" fill="#dc2626" text-anchor="middle">StreamParams(ctx,prompt,params)</text>
+<text x="36" y="1690" font-size="18" font-weight="700" fill="#64748b" letter-spacing="3">4 · ФУНДАМЕНТ: ДАННЫЕ, ЖУРНАЛ, КОНФИГ, ПРОЦЕССЫ</text>
+<g filter="url(#sh)"><rect x="60" y="1706" width="700" height="200" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.4"/>
+<rect x="60" y="1706" width="700" height="42" rx="16" fill="#7c3aed" opacity="0.15"/>
+<text x="80" y="1735" font-size="23" font-weight="700" fill="#0f172a">db — слой данных (SQLite)</text>
+<text x="742" y="1735" font-size="15" fill="#475569" text-anchor="end">modernc.org/sqlite</text>
+<text x="80" y="1778" font-size="17" font-weight="700" fill="#1e293b">Handle{ db *sql.DB, writer Writer, logger }</text>
+<text x="80" y="1802" font-size="17" font-weight="400" fill="#1e293b">OpenWriterAs / OpenReaderAs · Tx{ tx, ctx }</text>
+<text x="80" y="1826" font-size="17" font-weight="400" fill="#1e293b">Migrate(db, dirs...) · WorldDBPath(root, slug)</text>
+<text x="80" y="1850" font-size="17" font-weight="400" fill="#1e293b">3 БД: world · literary · shared vectors</text>
+</g>
+<g filter="url(#sh)"><rect x="820" y="1706" width="700" height="200" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.4"/>
+<rect x="820" y="1706" width="700" height="42" rx="16" fill="#7c3aed" opacity="0.15"/>
+<text x="840" y="1735" font-size="23" font-weight="700" fill="#0f172a">journal — журнал станции</text>
+<text x="1502" y="1735" font-size="15" fill="#475569" text-anchor="end">New(path)</text>
+<text x="840" y="1778" font-size="17" font-weight="700" fill="#1e293b">Logger.Event(name, Field{Key, Value}...)</text>
+<text x="840" y="1802" font-size="17" font-weight="400" fill="#1e293b">Pipe(name, writer) — stdout дочерних процессов</text>
+<text x="840" y="1826" font-size="17" font-weight="400" fill="#1e293b">usage.jsonl: CallRecord{Role, Provider, Tokens, Cost}</text>
+</g>
+<g filter="url(#sh)"><rect x="1580" y="1706" width="700" height="200" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.4"/>
+<rect x="1580" y="1706" width="700" height="42" rx="16" fill="#7c3aed" opacity="0.15"/>
+<text x="1600" y="1735" font-size="23" font-weight="700" fill="#0f172a">configyaml + настройки</text>
+<text x="2262" y="1735" font-size="15" fill="#475569" text-anchor="end">LoadSettings</text>
+<text x="1600" y="1778" font-size="17" font-weight="700" fill="#1e293b">Load(path, section) → Section.Field(key)</text>
+<text x="1600" y="1802" font-size="17" font-weight="400" fill="#1e293b">config.yaml: llm · confirm · sediment · saw</text>
+<text x="1600" y="1826" font-size="17" font-weight="400" fill="#1e293b">settings.toml: ключи, route_&lt;task&gt;, модели</text>
+<text x="1600" y="1850" font-size="17" font-weight="400" fill="#1e293b">providers.toml: Provider{Name, Protocol, BaseURL}</text>
+</g>
+<g filter="url(#sh)"><rect x="2340" y="1706" width="700" height="200" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.4"/>
+<rect x="2340" y="1706" width="700" height="42" rx="16" fill="#7c3aed" opacity="0.15"/>
+<text x="2360" y="1735" font-size="23" font-weight="700" fill="#0f172a">supervisor · portgate · netgate · core</text>
+<text x="3022" y="1735" font-size="15" fill="#475569" text-anchor="end">CheckHealth</text>
+<text x="2360" y="1778" font-size="17" font-weight="700" fill="#1e293b">Lock.Acquire(state/tns65.lock) — 1 экземпляр</text>
+<text x="2360" y="1802" font-size="17" font-weight="400" fill="#1e293b">portgate: whitelist loopback :8720/:5001/:5002</text>
+<text x="2360" y="1826" font-size="17" font-weight="400" fill="#1e293b">netgate.Client(): хосты только из белого списка</text>
+<text x="2360" y="1850" font-size="17" font-weight="400" fill="#1e293b">core.Scheduler: ≤3 фоновых, ход в приоритете</text>
+</g>
+<polyline points="400,1640 400,1706" fill="none" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#aP)"/>
+<rect x="354.46" y="1660.0" width="91.08" height="28" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.4"/>
+<text x="400" y="1680.0" font-size="14" font-weight="600" fill="#7c3aed" text-anchor="middle">db.Handle</text>
+<polyline points="1180,1640 1180,1706" fill="none" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#aP)"/>
+<rect x="1134.46" y="1660.0" width="91.08" height="28" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.4"/>
+<text x="1180" y="1680.0" font-size="14" font-weight="600" fill="#7c3aed" text-anchor="middle">db.Handle</text>
+<polyline points="1950,1640 1950,1706" fill="none" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#aP)"/>
+<rect x="1904.46" y="1660.0" width="91.08" height="28" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.4"/>
+<text x="1950" y="1680.0" font-size="14" font-weight="600" fill="#7c3aed" text-anchor="middle">db.Handle</text>
+<polyline points="2640,1640 2640,1706" fill="none" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#aP)"/>
+<rect x="2553.86" y="1660.0" width="172.28" height="28" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.4"/>
+<text x="2640" y="1680.0" font-size="14" font-weight="600" fill="#7c3aed" text-anchor="middle">vectors · bank_pool</text>
+<g filter="url(#sh)"><rect x="60" y="1936" width="2980" height="60" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.4"/>
+<rect x="60" y="1936" width="2980" height="42" rx="16" fill="#7c3aed" opacity="0.15"/>
+<text x="80" y="1965" font-size="20" font-weight="700" fill="#0f172a">Сквозные зависимости:  journal.Logger.Event(...) — все пакеты пишут события · configyaml.Load(path, section) — пороги читаются при старте каждой подсистемы</text>
+</g>
+<text x="36" y="2050" font-size="18" font-weight="700" fill="#64748b" letter-spacing="3">5 · ВНЕШНИЕ ПРОЦЕССЫ И ФАЙЛЫ</text>
+<g filter="url(#sh)"><rect x="60" y="2066" width="700" height="180" rx="16" fill="#ffffff" stroke="#475569" stroke-width="2.4"/>
+<rect x="60" y="2066" width="700" height="42" rx="16" fill="#475569" opacity="0.15"/>
+<text x="80" y="2095" font-size="23" font-weight="700" fill="#0f172a">llama-server (локально)</text>
+<text x="742" y="2095" font-size="15" fill="#475569" text-anchor="end">bin/llama-server</text>
+<text x="80" y="2138" font-size="17" font-weight="400" fill="#1e293b">генерация :5001 /completion → стрим чанков</text>
+<text x="80" y="2162" font-size="17" font-weight="400" fill="#1e293b">эмбеддинги :5002 /v1/embeddings {input, model}</text>
+<text x="80" y="2186" font-size="17" font-weight="400" fill="#1e293b">GGUF: weaver · analysis · embed (bge-m3)</text>
+</g>
+<g filter="url(#sh)"><rect x="820" y="2066" width="700" height="180" rx="16" fill="#ffffff" stroke="#475569" stroke-width="2.4"/>
+<rect x="820" y="2066" width="700" height="42" rx="16" fill="#475569" opacity="0.15"/>
+<text x="840" y="2095" font-size="23" font-weight="700" fill="#0f172a">SQLite файлы</text>
+<text x="1502" y="2095" font-size="15" fill="#475569" text-anchor="end">schema/*.sql</text>
+<text x="840" y="2138" font-size="17" font-weight="400" fill="#1e293b">worlds/&lt;slug&gt;/world.db · literary.db</text>
+<text x="840" y="2162" font-size="17" font-weight="400" fill="#1e293b">vectors.db: dim=1024, vec BLOB</text>
+<text x="840" y="2186" font-size="17" font-weight="400" fill="#1e293b">base/&lt;lang&gt;.db ×7 + archetypes.json</text>
+</g>
+<g filter="url(#sh)"><rect x="1580" y="2066" width="700" height="180" rx="16" fill="#ffffff" stroke="#475569" stroke-width="2.4"/>
+<rect x="1580" y="2066" width="700" height="42" rx="16" fill="#475569" opacity="0.15"/>
+<text x="1600" y="2095" font-size="23" font-weight="700" fill="#0f172a">Внешние провайдеры LLM</text>
+<text x="2262" y="2095" font-size="15" fill="#475569" text-anchor="end">providers.toml</text>
+<text x="1600" y="2138" font-size="17" font-weight="400" fill="#1e293b">openai: /chat/completions · gemini: generateContent</text>
+<text x="1600" y="2162" font-size="17" font-weight="400" fill="#1e293b">DeepSeek · Gemini · Cerebras · Groq · Mistral · …</text>
+<text x="1600" y="2186" font-size="17" font-weight="400" fill="#1e293b">ключ в settings.toml, хост — в netgate</text>
+</g>
+<g filter="url(#sh)"><rect x="2340" y="2066" width="700" height="180" rx="16" fill="#ffffff" stroke="#475569" stroke-width="2.4"/>
+<rect x="2340" y="2066" width="700" height="42" rx="16" fill="#475569" opacity="0.15"/>
+<text x="2360" y="2095" font-size="23" font-weight="700" fill="#0f172a">Файлы пакета и фронта</text>
+<text x="3022" y="2095" font-size="15" fill="#475569" text-anchor="end">enginepath.Root</text>
+<text x="2360" y="2138" font-size="17" font-weight="400" fill="#1e293b">packs/ru/*.json|txt (sha256 в manifest.json)</text>
+<text x="2360" y="2162" font-size="17" font-weight="400" fill="#1e293b">packs/ru/lemmatizer/: DAWG, tns65-lemmaru</text>
+<text x="2360" y="2186" font-size="17" font-weight="400" fill="#1e293b">web/: embed или с диска · models/*/manifest.json</text>
+</g>
+<polyline points="410,1906 410,2066" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#aS)"/>
+<rect x="348.22" y="1972.0" width="123.55999999999999" height="28" rx="8" fill="#ffffff" stroke="#475569" stroke-opacity="0.4"/>
+<text x="410" y="1992.0" font-size="14" font-weight="600" fill="#475569" text-anchor="middle">loopback HTTP</text>
+<polyline points="1180,1996 1180,2066" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#aS)"/>
+<rect x="1101.98" y="2018.0" width="156.04" height="28" rx="8" fill="#ffffff" stroke="#475569" stroke-opacity="0.4"/>
+<text x="1180" y="2038.0" font-size="14" font-weight="600" fill="#475569" text-anchor="middle">Query / Exec / Tx</text>
+<polyline points="1950,1996 1950,2066" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#aS)"/>
+<rect x="1863.86" y="2018.0" width="172.28" height="28" rx="8" fill="#ffffff" stroke="#475569" stroke-opacity="0.4"/>
+<text x="1950" y="2038.0" font-size="14" font-weight="600" fill="#475569" text-anchor="middle">HTTPS к провайдерам</text>
+<text x="36" y="2302" font-size="18" font-weight="700" fill="#64748b" letter-spacing="3">6 · ВСЕ ПАКЕТЫ engine/internal</text>
+<g filter="url(#sh)"><rect x="60" y="2318" width="720" height="110" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2.4"/>
+<rect x="60" y="2318" width="720" height="42" rx="16" fill="#94a3b8" opacity="0.15"/>
+<text x="80" y="2347" font-size="20" font-weight="700" fill="#0f172a">Живой ход и фон</text>
+<text x="80" y="2390" font-size="16" font-weight="400" fill="#1e293b">turn · bank · selector · workshop · sediment · swarm · core</text>
+</g>
+<g filter="url(#sh)"><rect x="820" y="2318" width="720" height="110" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2.4"/>
+<rect x="820" y="2318" width="720" height="42" rx="16" fill="#94a3b8" opacity="0.15"/>
+<text x="840" y="2347" font-size="20" font-weight="700" fill="#0f172a">Мир и книги</text>
+<text x="840" y="2390" font-size="16" font-weight="400" fill="#1e293b">birth · book · cast · deepread · paganel · geo · library · namepool ·</text>
+<text x="840" y="2413" font-size="16" font-weight="400" fill="#1e293b">  psychotype</text>
+</g>
+<g filter="url(#sh)"><rect x="1580" y="2318" width="720" height="110" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2.4"/>
+<rect x="1580" y="2318" width="720" height="42" rx="16" fill="#94a3b8" opacity="0.15"/>
+<text x="1600" y="2347" font-size="20" font-weight="700" fill="#0f172a">LLM и язык</text>
+<text x="1600" y="2390" font-size="16" font-weight="400" fill="#1e293b">models · providerroute · providercfg · llmparams · prompts · lemmarpc ·</text>
+<text x="1600" y="2413" font-size="16" font-weight="400" fill="#1e293b">  langpack · censor · senses · structural</text>
+</g>
+<g filter="url(#sh)"><rect x="2340" y="2318" width="720" height="110" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2.4"/>
+<rect x="2340" y="2318" width="720" height="42" rx="16" fill="#94a3b8" opacity="0.15"/>
+<text x="2360" y="2347" font-size="20" font-weight="700" fill="#0f172a">Инфраструктура</text>
+<text x="2360" y="2390" font-size="16" font-weight="400" fill="#1e293b">webapi · db · journal · configyaml · supervisor · portgate · netgate ·</text>
+<text x="2360" y="2413" font-size="16" font-weight="400" fill="#1e293b">  embedserver · enginepath · version · textlimit · testkit</text>
+</g>
+<text x="48" y="2465" font-size="16" fill="#64748b">Источник: engine/internal (импорты, экспортируемые типы, комментарии). Деревья internal/ и engine/internal/ различаются только тестами. Функции пакетов — ARCHITECTURE.md §5.3.</text>
+</svg>

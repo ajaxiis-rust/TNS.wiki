@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3400 2050" width="3400" height="2050" font-family="Arial, Helvetica, sans-serif">
+<title>TNS65 — конвейер хода: 22 стадии</title>
+<defs>
+<marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+<marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="aS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="3400" height="2050" fill="#f1f5f9"/>
+<rect width="3400" height="112" fill="#0f172a"/>
+<text x="48" y="52" font-size="40" font-weight="700" fill="#fff">TNS65 — конвейер хода: 22 стадии (internal/turn)</text>
+<text x="48" y="86" font-size="20" fill="#cbd5e1">Каждая стадия: вход → что делает → что пишет в TurnState. Стрелка между стадиями = данные, которые ход несёт дальше. Реестр: Pipeline.stages() в stages.go.</text>
+<text x="3350" y="52" font-size="19" fill="#93c5fd" text-anchor="end">SVG: зум без потери качества</text>
+<text x="3350" y="84" font-size="18" fill="#cbd5e1" text-anchor="end">TurnState: Input · Cut · Prepath · Confirm · Reply · Path</text>
+
+<g filter="url(#sh)"><rect x="80" y="210" width="800" height="255" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="80" y="210" width="800" height="42" rx="16" fill="#d97706" opacity="0.16"/>
+<circle cx="106" cy="231" r="15" fill="#d97706"/><text x="106" y="238" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="132" y="239" font-size="22" font-weight="700" fill="#0f172a">Возврат игрока и ход мира в паузе</text>
+<text x="862" y="239" font-size="14" fill="#475569" text-anchor="end">returnStage · stages.go</text>
+<text x="100" y="282" font-size="16" font-weight="400" fill="#1e293b">Проверка прошлого хода: lastActive, WorldClock</text>
+<text x="100" y="305" font-size="16" font-weight="400" fill="#1e293b">DeepRead первой реплики главы (1 вызов слота, мемоизирован)</text>
+<text x="100" y="328" font-size="16" font-weight="400" fill="#1e293b">advanceAbsence: мир продвигается за время отсутствия 1:1</text>
+<text x="100" y="351" font-size="16" font-weight="400" fill="#1e293b">→ st.Absence AbsenceReport{FatesAdvanced, DeferredFired}</text>
+<text x="100" y="374" font-size="16" font-weight="400" fill="#1e293b">→ st.AbsentFor time.Duration</text>
+</g>
+<g filter="url(#sh)"><rect x="920" y="210" width="800" height="255" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="920" y="210" width="800" height="42" rx="16" fill="#d97706" opacity="0.16"/>
+<circle cx="946" cy="231" r="15" fill="#d97706"/><text x="946" y="238" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="972" y="239" font-size="22" font-weight="700" fill="#0f172a">Резка реплики на сегменты и векторы</text>
+<text x="1702" y="239" font-size="14" fill="#475569" text-anchor="end">cutStage · stages.go</text>
+<text x="940" y="282" font-size="16" font-weight="400" fill="#1e293b">Input.PlayerText → cutReplica (предложения/сегменты)</text>
+<text x="940" y="305" font-size="16" font-weight="400" fill="#1e293b">Embedder.Embed(вся реплика) → Cut.Whole []float32</text>
+<text x="940" y="328" font-size="16" font-weight="400" fill="#1e293b">по сегментам: леммы + векторы, Tokens с омонимией</text>
+<text x="940" y="351" font-size="16" font-weight="400" fill="#1e293b">→ st.TurnID (привязка векторов), st.Cut Cut{Segments, Whole, Words}</text>
+</g>
+<g filter="url(#sh)"><rect x="1760" y="210" width="800" height="255" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="1760" y="210" width="800" height="42" rx="16" fill="#d97706" opacity="0.16"/>
+<circle cx="1786" cy="231" r="15" fill="#d97706"/><text x="1786" y="238" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="1812" y="239" font-size="22" font-weight="700" fill="#0f172a">Состав сцены: кто и где присутствует</text>
+<text x="2542" y="239" font-size="14" fill="#475569" text-anchor="end">troupeStage · stages.go</text>
+<text x="1780" y="282" font-size="16" font-weight="400" fill="#1e293b">Troupe.LoadRoster() из world-БД (core)</text>
+<text x="1780" y="305" font-size="16" font-weight="400" fill="#1e293b">+ literary-БД: имена/роли по книге мира</text>
+<text x="1780" y="328" font-size="16" font-weight="400" fill="#1e293b">соответствие реплики: speech taboo по лицам</text>
+<text x="1780" y="351" font-size="16" font-weight="400" fill="#1e293b">→ st.Roster *Roster{NPCs[], Places[]}</text>
+<text x="1780" y="374" font-size="16" font-weight="400" fill="#1e293b">→ st.Troupe *Troupe (память реакций)</text>
+</g>
+<g filter="url(#sh)"><rect x="2600" y="210" width="800" height="255" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="2600" y="210" width="800" height="42" rx="16" fill="#d97706" opacity="0.16"/>
+<circle cx="2626" cy="231" r="15" fill="#d97706"/><text x="2626" y="238" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="2652" y="239" font-size="22" font-weight="700" fill="#0f172a">Секреты присутствующих лиц</text>
+<text x="3382" y="239" font-size="14" fill="#475569" text-anchor="end">secretStage · stages.go</text>
+<text x="2620" y="282" font-size="16" font-weight="400" fill="#1e293b">для каждого NPC из Roster (кроме героя)</text>
+<text x="2620" y="305" font-size="16" font-weight="400" fill="#1e293b">Secrets.Assigned(npcID) из БД мира</text>
+<text x="2620" y="328" font-size="16" font-weight="400" fill="#1e293b">флаги хода при этом НЕ меняются</text>
+<text x="2620" y="351" font-size="16" font-weight="400" fill="#1e293b">→ st.Secrets []AssignedSecret{CharacterID, Secret{Name,Hint,Reveal}}</text>
+</g>
+<g filter="url(#sh)"><rect x="2600" y="500" width="800" height="255" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="2600" y="500" width="800" height="42" rx="16" fill="#d97706" opacity="0.16"/>
+<circle cx="2626" cy="521" r="15" fill="#d97706"/><text x="2626" y="528" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="2652" y="529" font-size="22" font-weight="700" fill="#0f172a">Инструменты героя</text>
+<text x="3382" y="529" font-size="14" fill="#475569" text-anchor="end">toolsStage · tools.go</text>
+<text x="2620" y="572" font-size="16" font-weight="400" fill="#1e293b">seedHeroTools из hero_birth (стартовый набор)</text>
+<text x="2620" y="595" font-size="16" font-weight="400" fill="#1e293b">события мира меняют набор</text>
+<text x="2620" y="618" font-size="16" font-weight="400" fill="#1e293b">→ st.HeroTools HeroTools{Tools[] HeroTool{Kind,Name}, LastEventID}</text>
+</g>
+<g filter="url(#sh)"><rect x="1760" y="500" width="800" height="255" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="1760" y="500" width="800" height="42" rx="16" fill="#d97706" opacity="0.16"/>
+<circle cx="1786" cy="521" r="15" fill="#d97706"/><text x="1786" y="528" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="1812" y="529" font-size="22" font-weight="700" fill="#0f172a">Предварительный анализ реплики</text>
+<text x="2542" y="529" font-size="14" fill="#475569" text-anchor="end">prepathStage · stages.go</text>
+<text x="1780" y="572" font-size="16" font-weight="400" fill="#1e293b">лексикон packs/ru: интенты, настроение, сарказм, флирт</text>
+<text x="1780" y="595" font-size="16" font-weight="400" fill="#1e293b">гипотеза намерения (леммы→IntentEntry), Mood-вердикт</text>
+<text x="1780" y="618" font-size="16" font-weight="400" fill="#1e293b">рамка сцены: место, лица, настроение, инструменты</text>
+<text x="1780" y="641" font-size="16" font-weight="400" fill="#1e293b">binder закрывает токены по Roster (имена→токены)</text>
+<text x="1780" y="664" font-size="16" font-weight="400" fill="#1e293b">→ st.Prepath Prepath{Intent, Mood, Frame, Preselect, Template, Prompt}</text>
+<text x="1780" y="687" font-size="16" font-weight="400" fill="#1e293b">→ st.HypothesisLemmas, st.Bindings, st.ChapterClosed (сон/обморок)</text>
+</g>
+<g filter="url(#sh)"><rect x="920" y="500" width="800" height="255" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="920" y="500" width="800" height="42" rx="16" fill="#d97706" opacity="0.16"/>
+<circle cx="946" cy="521" r="15" fill="#d97706"/><text x="946" y="528" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="972" y="529" font-size="22" font-weight="700" fill="#0f172a">Граница сцены и арка места</text>
+<text x="1702" y="529" font-size="14" fill="#475569" text-anchor="end">sceneStage · scene.go</text>
+<text x="940" y="572" font-size="16" font-weight="400" fill="#1e293b">SceneSign из Prepath + позиции</text>
+<text x="940" y="595" font-size="16" font-weight="400" fill="#1e293b">BoundaryDetector.Check(prev) и Check(cur)</text>
+<text x="940" y="618" font-size="16" font-weight="400" fill="#1e293b">смена места/времени/деятелей = граница</text>
+<text x="940" y="641" font-size="16" font-weight="400" fill="#1e293b">дуга арки сцены продолжается в том же месте</text>
+<text x="940" y="664" font-size="16" font-weight="400" fill="#1e293b">→ st.SceneBoundary selector.Boundary</text>
+</g>
+<g filter="url(#sh)"><rect x="80" y="500" width="800" height="255" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="80" y="500" width="800" height="42" rx="16" fill="#d97706" opacity="0.16"/>
+<circle cx="106" cy="521" r="15" fill="#d97706"/><text x="106" y="528" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<text x="132" y="529" font-size="22" font-weight="700" fill="#0f172a">Выбор драматургической композиции</text>
+<text x="862" y="529" font-size="14" fill="#475569" text-anchor="end">compositionStage · composition.go</text>
+<text x="100" y="572" font-size="16" font-weight="400" fill="#1e293b">пул bank_pool из LitDB, семейства base/archetypes.json</text>
+<text x="100" y="595" font-size="16" font-weight="400" fill="#1e293b">pickComposition: скоринг (1 SQL-выборка, без LLM, бюджет 100 мс)</text>
+<text x="100" y="618" font-size="16" font-weight="400" fill="#1e293b">инвариант w_family ≤ 0.30 (config.yaml)</text>
+<text x="100" y="641" font-size="16" font-weight="400" fill="#1e293b">→ st.Composition structural.Composition{FamilyPrimary, PatternSecondary, Technique,</text>
+<text x="100" y="664" font-size="16" font-weight="400" fill="#1e293b">  MoralStance, Inversion}</text>
+</g>
+<g filter="url(#sh)"><rect x="80" y="790" width="800" height="255" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="80" y="790" width="800" height="42" rx="16" fill="#d97706" opacity="0.16"/>
+<circle cx="106" cy="811" r="15" fill="#d97706"/><text x="106" y="818" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+<text x="132" y="819" font-size="22" font-weight="700" fill="#0f172a">Подтверждение смысла двумя голосами</text>
+<text x="862" y="819" font-size="14" fill="#475569" text-anchor="end">confirmStage · stages.go</text>
+<text x="100" y="862" font-size="16" font-weight="400" fill="#1e293b">ГОЛОС 1 (словарь): dict_match лемм реплики ∩ гипотеза ≥ 0.6</text>
+<text x="100" y="885" font-size="16" font-weight="400" fill="#1e293b">ГОЛОС 2 (вектор): cos(Wwhole, гипотеза) ≥ 0.75</text>
+<text x="100" y="908" font-size="16" font-weight="400" fill="#1e293b">расхождение голосов → главнее словарь</text>
+<text x="100" y="931" font-size="16" font-weight="400" fill="#1e293b">скорее: Decision=confirmed | reask (переспрос)</text>
+<text x="100" y="954" font-size="16" font-weight="400" fill="#1e293b">→ st.Confirm Confirmation{Decision, DictMatch, Cosine, Disagreement}</text>
+</g>
+<g filter="url(#sh)"><rect x="920" y="790" width="800" height="255" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="920" y="790" width="800" height="42" rx="16" fill="#d97706" opacity="0.16"/>
+<circle cx="946" cy="811" r="15" fill="#d97706"/><text x="946" y="818" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">10</text>
+<text x="972" y="819" font-size="22" font-weight="700" fill="#0f172a">Выбор пути: генерация или банк</text>
+<text x="1702" y="819" font-size="14" fill="#475569" text-anchor="end">selectStage · stages.go</text>
+<text x="940" y="862" font-size="16" font-weight="400" fill="#1e293b">Пи́ла (Saw.Step): совет weaver|bank|none → SawRecommendation 1|2|0</text>
+<text x="940" y="885" font-size="16" font-weight="400" fill="#1e293b">Селектор-решальщик: Input{Command,Stop,HardFallback,Repeatable,Saw,WillHook}</text>
+<text x="940" y="908" font-size="16" font-weight="400" fill="#1e293b">WillHook: завещание героя = крючок следующей сцены</text>
+<text x="940" y="931" font-size="16" font-weight="400" fill="#1e293b">→ st.Path (weaver|bank|...), st.SelectorDecision (имя правила)</text>
+<text x="940" y="954" font-size="16" font-weight="400" fill="#1e293b">→ st.WillHook bool</text>
+</g>
+<g filter="url(#sh)"><rect x="1760" y="790" width="800" height="255" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="1760" y="790" width="800" height="42" rx="16" fill="#d97706" opacity="0.16"/>
+<circle cx="1786" cy="811" r="15" fill="#d97706"/><text x="1786" y="818" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">11</text>
+<text x="1812" y="819" font-size="22" font-weight="700" fill="#0f172a">Обработка сигналов игрока (лайк/дизлайк)</text>
+<text x="2542" y="819" font-size="14" fill="#475569" text-anchor="end">feedbackStage · feedback.go</text>
+<text x="1780" y="862" font-size="16" font-weight="400" fill="#1e293b">последние ≤8 сцен сессии → серия дизлайков подряд</text>
+<text x="1780" y="885" font-size="16" font-weight="400" fill="#1e293b">1-й дизлайк: мягкая регенерация (новый промпт / перевыбор банка)</text>
+<text x="1780" y="908" font-size="16" font-weight="400" fill="#1e293b">2-й дизлайк: откат к сырому ходу игрока</text>
+<text x="1780" y="931" font-size="16" font-weight="400" fill="#1e293b">→ st.Feedback FeedbackPlan{Level, Streak, SceneID, Reason, Rollback}</text>
+</g>
+<g filter="url(#sh)"><rect x="2600" y="790" width="800" height="255" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+<rect x="2600" y="790" width="800" height="42" rx="16" fill="#d97706" opacity="0.16"/>
+<circle cx="2626" cy="811" r="15" fill="#d97706"/><text x="2626" y="818" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">12</text>
+<text x="2652" y="819" font-size="22" font-weight="700" fill="#0f172a">Исполнение выбранного пути</text>
+<text x="3382" y="819" font-size="14" fill="#475569" text-anchor="end">executeStage · stages.go</text>
+<text x="2620" y="862" font-size="16" font-weight="400" fill="#1e293b">команда → commandReply; ChapterClosed → готовый ответ предпути</text>
+<text x="2620" y="885" font-size="16" font-weight="400" fill="#1e293b">Confirm=reask → reaskReply; откат 2-го дизлайка → сырой ход</text>
+<text x="2620" y="908" font-size="16" font-weight="400" fill="#1e293b">Path=weaver: Weaver.Stream(prompt) → чанки через OnChunk + recordCall</text>
+<text x="2620" y="931" font-size="16" font-weight="400" fill="#1e293b">Path=bank: банк.Pick(tags) + Binder.Bind → запись</text>
+<text x="2620" y="954" font-size="16" font-weight="400" fill="#1e293b">→ st.Reply (накапливается), st.Path, st.Degraded, st.DegradeReason, st.Candidates</text>
+<text x="2620" y="977" font-size="16" font-weight="400" fill="#1e293b">  []SedimentCandidate</text>
+</g>
+<g filter="url(#sh)"><rect x="2600" y="1080" width="800" height="255" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="2600" y="1080" width="800" height="42" rx="16" fill="#16a34a" opacity="0.16"/>
+<circle cx="2626" cy="1101" r="15" fill="#16a34a"/><text x="2626" y="1108" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">13</text>
+<text x="2652" y="1109" font-size="22" font-weight="700" fill="#0f172a">Декларация времени в реплике</text>
+<text x="3382" y="1109" font-size="14" fill="#475569" text-anchor="end">timejumpStage · timejump.go</text>
+<text x="2620" y="1152" font-size="16" font-weight="400" fill="#1e293b">TimeDetector.Detect(PlayerText): спаны «через час», «ночь»...</text>
+<text x="2620" y="1175" font-size="16" font-weight="400" fill="#1e293b">спан ≥ суток → заказ в workshop (Ordered)</text>
+<text x="2620" y="1198" font-size="16" font-weight="400" fill="#1e293b">короткий скачок → PositionShift{DX,DY,PlaceID}</text>
+<text x="2620" y="1221" font-size="16" font-weight="400" fill="#1e293b">→ st.TimeJump TimeJump{Span{DurationMin}, Ordered, PathLine}</text>
+</g>
+<g filter="url(#sh)"><rect x="1760" y="1080" width="800" height="255" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="1760" y="1080" width="800" height="42" rx="16" fill="#16a34a" opacity="0.16"/>
+<circle cx="1786" cy="1101" r="15" fill="#16a34a"/><text x="1786" y="1108" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">14</text>
+<text x="1812" y="1109" font-size="22" font-weight="700" fill="#0f172a">Страховка: ответ никогда не пустой</text>
+<text x="2542" y="1109" font-size="14" fill="#475569" text-anchor="end">safetyStage · safety.go</text>
+<text x="1780" y="1152" font-size="16" font-weight="400" fill="#1e293b">если st.Reply == "" → fallbackReply</text>
+<text x="1780" y="1175" font-size="16" font-weight="400" fill="#1e293b">fallbackReply = нейтральная запись банка/константа</text>
+<text x="1780" y="1198" font-size="16" font-weight="400" fill="#1e293b">ход не прерывается ошибкой</text>
+</g>
+<g filter="url(#sh)"><rect x="920" y="1080" width="800" height="255" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="920" y="1080" width="800" height="42" rx="16" fill="#16a34a" opacity="0.16"/>
+<circle cx="946" cy="1101" r="15" fill="#16a34a"/><text x="946" y="1108" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">15</text>
+<text x="972" y="1109" font-size="22" font-weight="700" fill="#0f172a">Сводка «пока тебя не было» и вести</text>
+<text x="1702" y="1109" font-size="14" fill="#475569" text-anchor="end">digestStage · digest.go</text>
+<text x="940" y="1152" font-size="16" font-weight="400" fill="#1e293b">buildDigest(Absence, AbsentFor) → Summary + News[]</text>
+<text x="940" y="1175" font-size="16" font-weight="400" fill="#1e293b">вести пишутся событиями в БД (День мира)</text>
+<text x="940" y="1198" font-size="16" font-weight="400" fill="#1e293b">последняя весть может подаваться сценой с НПС (IMP-5)</text>
+<text x="940" y="1221" font-size="16" font-weight="400" fill="#1e293b">Reply = Summary + News + исходный ответ</text>
+<text x="940" y="1244" font-size="16" font-weight="400" fill="#1e293b">→ st.DigestSummary, st.DigestNews, st.DigestScene NewsScene{NewsIndex, SceneID, Prose}</text>
+</g>
+<g filter="url(#sh)"><rect x="80" y="1080" width="800" height="255" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="80" y="1080" width="800" height="42" rx="16" fill="#16a34a" opacity="0.16"/>
+<circle cx="106" cy="1101" r="15" fill="#16a34a"/><text x="106" y="1108" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">16</text>
+<text x="132" y="1109" font-size="22" font-weight="700" fill="#0f172a">Применение сдвига позиции героя</text>
+<text x="862" y="1109" font-size="14" fill="#475569" text-anchor="end">positionStage · position.go</text>
+<text x="100" y="1152" font-size="16" font-weight="400" fill="#1e293b">если PositionShift != nil: прочитать позицию из БД</text>
+<text x="100" y="1175" font-size="16" font-weight="400" fill="#1e293b">применить DX/DY → HeroPosition{PlaceID, X, Y, Shifted}</text>
+<text x="100" y="1198" font-size="16" font-weight="400" fill="#1e293b">сама запись — в commit (одной транзакцией с ответом)</text>
+<text x="100" y="1221" font-size="16" font-weight="400" fill="#1e293b">→ st.Position HeroPosition</text>
+</g>
+<g filter="url(#sh)"><rect x="80" y="1370" width="800" height="255" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="80" y="1370" width="800" height="42" rx="16" fill="#16a34a" opacity="0.16"/>
+<circle cx="106" cy="1391" r="15" fill="#16a34a"/><text x="106" y="1398" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">17</text>
+<text x="132" y="1399" font-size="22" font-weight="700" fill="#0f172a">Смерть героя и завещание</text>
+<text x="862" y="1399" font-size="14" fill="#475569" text-anchor="end">deathStage · stages.go</text>
+<text x="100" y="1442" font-size="16" font-weight="400" fill="#1e293b">здоровье героя ≤ порога смерти</text>
+<text x="100" y="1465" font-size="16" font-weight="400" fill="#1e293b">сохранить слова героя завещанием (WillHook)</text>
+<text x="100" y="1488" font-size="16" font-weight="400" fill="#1e293b">сцена прощания выдаётся ОДИН раз</text>
+<text x="100" y="1511" font-size="16" font-weight="400" fill="#1e293b">→ st.Farewell bool</text>
+</g>
+<g filter="url(#sh)"><rect x="920" y="1370" width="800" height="255" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="920" y="1370" width="800" height="42" rx="16" fill="#16a34a" opacity="0.16"/>
+<circle cx="946" cy="1391" r="15" fill="#16a34a"/><text x="946" y="1398" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">18</text>
+<text x="972" y="1399" font-size="22" font-weight="700" fill="#0f172a">Открытый финал: меню после прощания</text>
+<text x="1702" y="1399" font-size="14" fill="#475569" text-anchor="end">finaleStage · stages.go</text>
+<text x="940" y="1442" font-size="16" font-weight="400" fill="#1e293b">если Farewell и Choice ещё не сделан</text>
+<text x="940" y="1465" font-size="16" font-weight="400" fill="#1e293b">→ st.Finale FinaleMenu{Farewell, Open, Choice, ChapterID}</text>
+<text x="940" y="1488" font-size="16" font-weight="400" fill="#1e293b">Reply заменяется меню финала (принять/переиграть/новый мир)</text>
+</g>
+<g filter="url(#sh)"><rect x="1760" y="1370" width="800" height="255" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="1760" y="1370" width="800" height="42" rx="16" fill="#16a34a" opacity="0.16"/>
+<circle cx="1786" cy="1391" r="15" fill="#16a34a"/><text x="1786" y="1398" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">19</text>
+<text x="1812" y="1399" font-size="22" font-weight="700" fill="#0f172a">Фиксация хода в базу мира</text>
+<text x="2542" y="1399" font-size="14" fill="#475569" text-anchor="end">commitStage · stages.go</text>
+<text x="1780" y="1442" font-size="16" font-weight="400" fill="#1e293b">LatencyMS = время с StartedAt</text>
+<text x="1780" y="1465" font-size="16" font-weight="400" fill="#1e293b">commitTurn: turns + scenes + events + token_bindings (1 транзакция core)</text>
+<text x="1780" y="1488" font-size="16" font-weight="400" fill="#1e293b">после коммита: закрыть главу (если сон), бумпнуть дрейф композиции</text>
+<text x="1780" y="1511" font-size="16" font-weight="400" fill="#1e293b">поставить в очередь: sediment-кандидаты, кольца Паганеля</text>
+<text x="1780" y="1534" font-size="16" font-weight="400" fill="#1e293b">→ строка в turns (path, saw, decision, trust)</text>
+</g>
+<g filter="url(#sh)"><rect x="2600" y="1370" width="800" height="255" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="2600" y="1370" width="800" height="42" rx="16" fill="#16a34a" opacity="0.16"/>
+<circle cx="2626" cy="1391" r="15" fill="#16a34a"/><text x="2626" y="1398" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">20</text>
+<text x="2652" y="1399" font-size="22" font-weight="700" fill="#0f172a">Статы тела героя по мировому времени</text>
+<text x="3382" y="1399" font-size="14" fill="#475569" text-anchor="end">bodyStatsStage · body_stats_move.go</text>
+<text x="2620" y="1442" font-size="16" font-weight="400" fill="#1e293b">часы мира сменились → advanceBodyStats по часам</text>
+<text x="2620" y="1465" font-size="16" font-weight="400" fill="#1e293b">Health/Hunger/Thirst/Fatigue/Comfort/Spirit…</text>
+<text x="2620" y="1488" font-size="16" font-weight="400" fill="#1e293b">сбой записи ход после коммита НЕ валит</text>
+<text x="2620" y="1511" font-size="16" font-weight="400" fill="#1e293b">→ st.BodyState string (строка тела для рамки сцены)</text>
+</g>
+<g filter="url(#sh)"><rect x="2600" y="1660" width="800" height="255" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="2600" y="1660" width="800" height="42" rx="16" fill="#16a34a" opacity="0.16"/>
+<circle cx="2626" cy="1681" r="15" fill="#16a34a"/><text x="2626" y="1688" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">21</text>
+<text x="2652" y="1689" font-size="22" font-weight="700" fill="#0f172a">Подстройка психотипа героя</text>
+<text x="3382" y="1689" font-size="14" fill="#475569" text-anchor="end">psychotypeDriftStage · psychotype_drift.go</text>
+<text x="2620" y="1732" font-size="16" font-weight="400" fill="#1e293b">сигналы реплики (signalsOf) сдвигают метрики профиля</text>
+<text x="2620" y="1755" font-size="16" font-weight="400" fill="#1e293b">shiftMetrics (не более psychotypeMaxMetrics метрик)</text>
+<text x="2620" y="1778" font-size="16" font-weight="400" fill="#1e293b">запись матрицы в world_meta (forge-хэндл)</text>
+<text x="2620" y="1801" font-size="16" font-weight="400" fill="#1e293b">сбой после коммита ход НЕ валит</text>
+</g>
+<g filter="url(#sh)"><rect x="1760" y="1660" width="800" height="255" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+<rect x="1760" y="1660" width="800" height="42" rx="16" fill="#16a34a" opacity="0.16"/>
+<circle cx="1786" cy="1681" r="15" fill="#16a34a"/><text x="1786" y="1688" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">22</text>
+<text x="1812" y="1689" font-size="22" font-weight="700" fill="#0f172a">Аудит хода в журнал станции</text>
+<text x="2542" y="1689" font-size="14" fill="#475569" text-anchor="end">auditStage · audit.go</text>
+<text x="1780" y="1732" font-size="16" font-weight="400" fill="#1e293b">EventTurnSawRecommendation / SelectorDecision / Path</text>
+<text x="1780" y="1755" font-size="16" font-weight="400" fill="#1e293b">EventTurnTrust / Latency; Degraded{reason}; Fallback</text>
+<text x="1780" y="1778" font-size="16" font-weight="400" fill="#1e293b">события journal.Event* — только константы events.go</text>
+<text x="1780" y="1801" font-size="16" font-weight="400" fill="#1e293b">новых таблиц не создаёт</text>
+</g>
+<polyline points="880,337 914,337" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="1720,337 1754,337" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="2560,337 2594,337" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="3000,465 3000,494" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="2600,627 2566,627" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="1760,627 1726,627" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="920,627 886,627" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="480,755 480,784" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="880,917 914,917" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="1720,917 1754,917" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="2560,917 2594,917" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="3000,1045 3000,1074" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="2600,1207 2566,1207" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="1760,1207 1726,1207" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="920,1207 886,1207" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="480,1335 480,1364" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="880,1497 914,1497" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="1720,1497 1754,1497" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="2560,1497 2594,1497" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="3000,1625 3000,1654" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<polyline points="2600,1787 2566,1787" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#aO)"/>
+<g filter="url(#sh)"><rect x="40" y="1935" width="800" height="86" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4"/><text x="60" y="1967" font-size="19" font-weight="700" fill="#0f172a">ВХОД ХОДА</text><text x="60" y="1995" font-size="16" fill="#334155">POST /api/turn → webapi → Pipeline.Run(ctx, TurnInput)</text><text x="60" y="2017" font-size="16" fill="#334155">TurnInput{ SessionID, PlayerText string, At time.Time }</text></g>
+<g filter="url(#sh)"><rect x="880" y="1935" width="1680" height="86" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/><text x="900" y="1967" font-size="19" font-weight="700" fill="#0f172a">ВЫХОД ХОДА</text><text x="900" y="1995" font-size="16" fill="#334155">TurnOutput{ ReplyText string, Path string, Degraded bool, LatencyMS int64 } → стрим в WS /ws + строка в turns</text><text x="900" y="2017" font-size="16" fill="#334155">Фон после коммита: sediment / кольца / редактура глав — заказы в workshop_queue (не блокируют ход)</text></g>
+<g filter="url(#sh)"><rect x="2600" y="1935" width="760" height="100" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>
+<text x="2618" y="1965" font-size="19" font-weight="700" fill="#0f172a">Важно</text>
+<text x="2618" y="1997" font-size="16" fill="#334155">ошибка стадии ≠ провал хода: деградация помечается Degraded/DegradeReason, ответ</text>
+<text x="2618" y="2019" font-size="16" fill="#334155">  заменяется fallback, ход доставляется всегда.</text>
+</g>
+<g filter="url(#sh)"><rect x="40" y="120" width="1100" height="52" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/><text x="60" y="145" font-size="18" font-weight="700" fill="#0f172a">ВХОД: POST /api/turn → Pipeline.Run(ctx, TurnInput)</text><text x="60" y="166" font-size="15" fill="#334155">TurnInput{SessionID, PlayerText, At} · webapi → TurnState</text></g>
+<polyline points="440,172 440,204" fill="none" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#aB)"/>
+<rect x="397.07" y="176.5" width="85.86" height="27" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-opacity="0.4"/>
+<text x="440" y="196.5" font-size="13" font-weight="600" fill="#1d4ed8" text-anchor="middle">TurnState</text>
+<text x="1180" y="150" font-size="16" fill="#475569">Чтение: змейка слева направо → вниз → справа налево. Жёлтые 1–12 — до записи в БД; зелёные 13–22 — эффекты и постобработка.</text>
+<text x="48" y="2075" font-size="16" fill="#64748b">Источник: engine/internal/turn (stages.go: реестр Pipeline.stages() и тип TurnState; по одному файлу на стадию). Подробности функций пакетов — ARCHITECTURE.md §5.2.</text>
+</svg>

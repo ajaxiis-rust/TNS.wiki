@@ -3,6 +3,8 @@
 ## Описание
 
 - [Описание проекта](project-description)
+- [Описание архитектуры](architecture-description)
+- [Конвейер хода: 22 стадии](turn-pipeline)
 
 ## Обзорные страницы
 
